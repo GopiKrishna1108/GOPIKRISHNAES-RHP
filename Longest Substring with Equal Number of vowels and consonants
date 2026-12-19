@@ -1,0 +1,38 @@
+#include <bits/stdc++.h>
+#define ll long long
+#define INF 1e9
+using namespace std;
+
+bool isvowel(char cc){
+    char c=tolower(cc);
+    if(c=='a' || c=='e' || c=='i' || c=='o' || c=='u'){
+        return true;
+    }
+    return false;
+}
+
+void solve(){
+    string s; cin>>s;
+    map<int,ll> m;
+    ll sum=0,mx=0;
+    for(int i=0;i<s.length();i++){
+        char c=s[i];
+        if((c>='a' && c<='z') || (c>='A' && c<='Z')){
+            if(isvowel(c)) sum++;
+            else sum--;
+        }
+        else continue;
+        if(m.find(sum)!=m.end()){
+            mx=max(mx,i-m[sum]);
+        }
+        else{
+            m[sum]=i;
+        }
+    }
+    cout<<mx;
+}
+int main(){
+    ios::sync_with_stdio(false);
+	cin.tie(nullptr);
+    solve();
+}
